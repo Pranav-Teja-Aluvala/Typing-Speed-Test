@@ -1,134 +1,42 @@
-# TypingSpeedTest
+# Typing Speed Test
 
-A modern terminal-based typing speed practice application built with **Python** and **Rich**.
+A Python terminal app for timed typing tests and untimed practice. Built with Rich; scores and settings stay in local JSON files.
 
-Inspired by Monkeytype, TypingSpeedTest brings a clean, responsive typing experience to the terminal with real-time performance metrics, persistent statistics, customizable settings, and a modular architecture.
+![Typing test demo](demo/demo.gif)
 
-<p align="left">
-    <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python">
-    <img src="https://img.shields.io/badge/Rich-Terminal-black?style=for-the-badge">
-    <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-blue?style=for-the-badge">
-    <img src="https://img.shields.io/badge/License-MIT-success?style=for-the-badge">
-</p>
+## Run
 
----
-
-## Demo
-
-<p align="center">
-    <img src="demo/demo.gif" width="100%">
-</p>
-
-A short demonstration of the application's interface and typing experience.
-
----
-
-## Application Overview
-
-<p align="center">
-    <img src="screenshots/infographic.png" width="100%">
-</p>
-
-The infographic above shows the complete application flow, including the main menu, typing session, practice mode, leaderboard, statistics, settings, and overall navigation.
-
----
-
-## Features
-
-- Real-time WPM and Accuracy tracking
-- Live typing feedback with Rich
-- Multiple difficulty levels
-  - Easy
-  - Medium
-  - Hard
-  - Random Quotes
-- Practice Mode
-- Persistent Leaderboard
-- Lifetime Statistics
-- Multiple UI Themes
-- Configurable Test Duration
-- Cross-platform Keyboard Support
-- Local JSON Data Storage
-
----
-
-## Installation
-
-Clone the repository
+Use Python 3.11 or later in an interactive terminal.
 
 ```bash
 git clone https://github.com/Pranav-Teja-Aluvala/Typing-Speed-Test.git
-```
-
-Move into the project
-
-```bash
 cd Typing-Speed-Test
-```
-
-Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the application
-
-```bash
+python -m pip install -r requirements.txt
 python main.py
 ```
 
----
+## What it does
 
-## Project Structure
+- Timed tests of 15, 30, 60 or 120 seconds.
+- Easy, medium, hard and quote-based passages.
+- Live speed, accuracy and mistake counts, with a result summary.
+- Untimed practice that does not save leaderboard scores or history.
+- Local leaderboard, test history, themes and saved preferences.
 
-```text
-Typing-Speed-Test/
-│
-├── assets/            # Typing passages
-├── data/              # Leaderboard, statistics and settings
-├── demo/              # Demo GIF and video
-├── screenshots/       # Project images
-├── src/               # Source code
-│
-├── main.py
-├── requirements.txt
-├── README.md
-└── LICENSE
-```
+Backspace corrects the current text; the mistake counter still records the original error. Press Escape to end a session early.
 
----
+## Code map
 
-## Tech Stack
+| File | Responsibility |
+| --- | --- |
+| `src/typing.py` | Keystrokes, timing and scoring |
+| `src/game.py` | Menus and session flow |
+| `src/ui.py` | Rich interface |
+| `src/paragraphs.py` | Passage selection |
+| `src/leaderboard.py`, `src/statistics.py` | Saved results |
+| `src/utils.py` | JSON storage and keyboard input |
 
-| Technology | Purpose |
-|------------|---------|
-| Python | Core application |
-| Rich | Terminal UI |
-| JSON | Persistent storage |
-| Dataclasses | Structured models |
-| pathlib | File management |
+The app saves to `data/` inside the project folder. The repository includes sample history and leaderboard entries; use Settings to reset them for a fresh start. Windows and POSIX keyboard handlers are included, but terminal behavior can vary.
 
----
+[MIT license](LICENSE)
 
-## Repository Highlights
-
-- Modular architecture
-- Separation of UI and business logic
-- Persistent local storage
-- Cross-platform support
-- Easy to extend and maintain
-
----
-
-## Contributing
-
-Contributions, suggestions, and improvements are welcome.
-
-If you'd like to improve the project, feel free to fork the repository and open a Pull Request.
-
----
-
-## License
-
-This project is licensed under the MIT License.
