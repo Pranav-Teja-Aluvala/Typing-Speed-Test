@@ -22,6 +22,7 @@ class TestResult:
     gross_wpm: float
     net_wpm: float
     accuracy: float
+    first_pass_accuracy: float
     mistakes: int
     correct_characters: int
     incorrect_characters: int
@@ -47,6 +48,8 @@ class TypingTestEngine:
         self.difficulty = difficulty
 
         self.typed: List[str] = []
+        self.positions_attempted = 0
+        self.first_pass_correct = 0
         self.total_mistakes = 0  # cumulative wrong keystrokes, never decreases
         self.started = False
         self.finished = False
@@ -92,6 +95,9 @@ class TypingTestEngine:
         if position >= len(self.passage):
             return
 
+        if position == self.positions_attempted:
+            self.positions_attempted += 1
+            self.first_pass_correct += int(key == self.passage[position])
         self.typed.append(key)
         if key != self.passage[position]:
             self.total_mistakes += 1
@@ -163,6 +169,7 @@ class TypingTestEngine:
             gross_wpm=round(gross_wpm, 2),
             net_wpm=round(net_wpm, 2),
             accuracy=round(accuracy, 2),
+            first_pass_accuracy=round(100 * self.first_pass_correct / max(1, self.positions_attempted), 2),
             mistakes=self.total_mistakes,
             correct_characters=correct,
             incorrect_characters=incorrect,

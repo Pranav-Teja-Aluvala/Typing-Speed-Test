@@ -373,7 +373,8 @@ class UI:
         table.add_column(justify="left", style=self.theme["secondary"])
         table.add_column(justify="left", style="bold white")
         table.add_row("Net WPM", f"{result.net_wpm:.1f}", "Gross WPM", f"{result.gross_wpm:.1f}")
-        table.add_row("Accuracy", f"{result.accuracy:.1f}%", "Mistakes", str(result.mistakes))
+        table.add_row("First-pass accuracy", f"{result.first_pass_accuracy:.1f}%", "", "")
+        table.add_row("Final accuracy", f"{result.accuracy:.1f}%", "Mistakes", str(result.mistakes))
         table.add_row("Correct Chars", str(result.correct_characters), "Incorrect Chars", str(result.incorrect_characters))
         table.add_row("Characters Typed", str(result.characters_typed), "Time Taken", format_seconds(result.time_taken))
         table.add_row("Difficulty", result.difficulty, "Duration", f"{result.duration}s")
@@ -453,6 +454,7 @@ class UI:
             return
 
         cards = [
+            self._stat_card("Recent first-pass accuracy", summary.first_pass_trend or "No recorded scores", self.theme["success"]),
             self._stat_card("Tests Played", str(summary.total_tests), self.theme["primary"]),
             self._stat_card("Average WPM", f"{summary.average_wpm:.1f}", self.theme["primary"]),
             self._stat_card("Highest WPM", f"{summary.highest_wpm:.1f}", self.theme["accent"]),

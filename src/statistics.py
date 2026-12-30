@@ -34,6 +34,7 @@ class TestRecord:
     characters_typed: int
     mistakes: int
     date: str
+    first_pass_accuracy: Optional[float] = None
 
 
 @dataclass
@@ -42,6 +43,7 @@ class StatsSummary:
     highest_wpm: float = 0.0
     average_accuracy: float = 0.0
     best_accuracy: float = 0.0
+    first_pass_trend: str = ""
     total_tests: int = 0
     total_typing_time_seconds: int = 0
     total_characters_typed: int = 0
@@ -80,6 +82,7 @@ class Statistics:
         duration: int,
         characters_typed: int,
         mistakes: int = 0,
+        first_pass_accuracy: Optional[float] = None,
     ) -> None:
         """Append a completed test to history and update the streak
         counters based on today's date."""
@@ -92,6 +95,7 @@ class Statistics:
             duration=duration,
             characters_typed=characters_typed,
             mistakes=mistakes,
+            first_pass_accuracy=first_pass_accuracy,
             date=datetime.now().isoformat(timespec="seconds"),
         )
         self.tests.append(record.__dict__)
@@ -137,6 +141,8 @@ class Statistics:
         most_played = max(difficulty_counts.items(), key=lambda kv: kv[1])[0]
 
         return StatsSummary(
+            first_pass_trend=" → ".join(f"{score:.0f}%" for score in
+                                      [t["first_pass_accuracy"] for t in self.tests if t.get("first_pass_accuracy") is not None][-5:]),
             average_wpm=round(avg_wpm, 2),
             highest_wpm=round(highest_wpm, 2),
             average_accuracy=round(avg_accuracy, 2),

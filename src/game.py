@@ -96,6 +96,7 @@ class Game:
                 duration=result.duration,
                 characters_typed=result.characters_typed,
                 mistakes=result.mistakes,
+                first_pass_accuracy=result.first_pass_accuracy,
             )
             if result.characters_typed > 0:
                 self.leaderboard.add_score(
